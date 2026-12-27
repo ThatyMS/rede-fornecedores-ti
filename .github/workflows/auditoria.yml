@@ -1,0 +1,29 @@
+name: Audita o código e os modelos
+on:
+  push:
+    paths: ["**.py", "analise/**", "modelo_ti.json"]
+  schedule:
+    - cron: "40 9 1 * *"   # todo dia 1º
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  auditoria:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -r analise/requirements.txt
+      - name: Segurança do código (Bandit)
+        run: bandit -r .
+      - name: Mudança nos dados e desempenho por ano (Evidently)
+        run: python analise/monitora.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Motivos das previsões (SHAP)
+        run: python analise/explica.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-mudanca
+          path: analise/relatorio_mudanca.html

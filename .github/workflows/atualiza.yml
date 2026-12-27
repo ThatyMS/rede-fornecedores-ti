@@ -1,0 +1,59 @@
+name: Atualiza a rede
+on:
+  schedule:
+    - cron: "17 * * * *"   # a cada hora, no minuto 17
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Data inicial (AAAA-MM-DD). Use 2026-11-12 na primeira vez e deixe vazio depois."
+        required: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: atualiza
+jobs:
+  rede:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    environment:
+      name: github-pages
+      url: ${{ steps.site.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Coletar e conferir
+        id: coleta
+        continue-on-error: true
+        env:
+          PORTAL_API_KEY: ${{ secrets.PORTAL_API_KEY }}
+          DESDE: ${{ inputs.desde }}
+        run: |
+          if [ -n "$DESDE" ]; then python coleta.py --desde "$DESDE"; else python coleta.py; fi
+      - name: Guardar os dados que mudaram
+        run: |
+          [ -d dados ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados ':!dados/ao_vivo.json'
+          git diff --cached --quiet && exit 0
+          git commit -m "Atualiza contratos de TI"
+          git pull --rebase --autostash
+          git push
+      - name: Montar o site
+        run: |
+          mkdir -p site/dados
+          if [ -f dados/ao_vivo.json ]; then cp dados/ao_vivo.json site/dados/; fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: site
+        uses: actions/deploy-pages@v4
+      - name: Avisar se a coleta falhou
+        if: ${{ steps.coleta.outcome == 'failure' }}
+        run: |
+          echo "A coleta falhou. O painel foi publicado com os dados que já existiam."
+          exit 1

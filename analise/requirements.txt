@@ -1,0 +1,7 @@
+networkx>=3.2,<4
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+shap>=0.46
+evidently>=0.7,<0.8
+bandit>=1.7

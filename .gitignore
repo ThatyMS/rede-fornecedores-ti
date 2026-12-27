@@ -1,0 +1,4 @@
+.env
+__pycache__/
+dados/ao_vivo.json
+analise/relatorio_mudanca.html
