@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       desde:
-        description: "Data inicial (AAAA-MM-DD). Use 2026-11-12 na primeira vez e deixe vazio depois."
+        description: "Deixe vazio. Só preencha (AAAA-MM-DD) para reler um período."
         required: false
 permissions:
   contents: write
@@ -62,7 +62,7 @@ jobs:
           [ -d dados ] || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dados ':!dados/ao_vivo.json'
+          git add dados   # o ao_vivo.json fica fora pelo .gitignore
           git diff --cached --quiet && exit 0
           git commit -m "Atualiza contratos de TI"
           git pull --rebase --autostash

@@ -25,6 +25,7 @@ PORTAL = os.environ.get("PORTAL_URL", "https://api.portaldatransparencia.gov.br/
 PASTA = Path(os.environ.get("PASTA_DADOS", "dados"))
 RAIZ_FAZENDA = "00394460"  # raiz do CNPJ do Ministério da Fazenda, que inclui a Receita Federal
 ORGAOS_FAZENDA = ["25000", "25203", "25208", "25801"]  # Ministério, CVM, Susep e Receita
+INICIO = dt.date(2026, 11, 12)  # dia seguinte à base do Portal: ponto de partida da primeira leitura
 SOBRA = 1  # dias relidos a cada execução, para pegar publicação atrasada
 PAUSA = float(os.environ.get("PAUSA", "0.7"))
 CAMPOS = ["id", "numero", "ano", "poder", "orgao", "cnpj_orgao", "unidade", "cod_unidade", "uf", "fornecedor", "cnpj_fornecedor",
@@ -201,7 +202,7 @@ def para_o_painel(base, hoje):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--desde", help="AAAA-MM-DD; use só na primeira carga ou para refazer um período")
+    p.add_argument("--desde", help="AAAA-MM-DD; use só para refazer um período")
     p.add_argument("--teste", action="store_true", help="lê um dia só e mostra o resultado, sem gravar")
     a = p.parse_args()
     PASTA.mkdir(exist_ok=True)
@@ -215,7 +216,7 @@ def main():
     elif estado.get("ultimo_dia"):
         dia = dt.date.fromisoformat(estado["ultimo_dia"]) - dt.timedelta(days=SOBRA)
     else:
-        dia = hoje - dt.timedelta(days=30)
+        dia = INICIO
     fim = dia if a.teste else hoje
 
     s = requests.Session()

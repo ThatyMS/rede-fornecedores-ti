@@ -50,5 +50,5 @@ O cálculo completo, os testes e a lista de arquivos estão em [METODO.md](METOD
 
 ## Como reproduzir
 1. Copie o repositório e, em **Settings → Pages → Source**, escolha **GitHub Actions**.
-2. Em **Actions → Atualiza a rede → Run workflow**, escreva `2026-11-12` na data inicial e execute.
+2. Em **Actions → Atualiza a rede → Run workflow**, deixe a data vazia e execute. O painel vai ao ar primeiro; a primeira coleta pode passar de uma hora.
 3. Opcional: crie o segredo `PORTAL_API_KEY` para comparar os contratos novos da Fazenda com o Portal.
