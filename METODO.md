@@ -1,6 +1,6 @@
 # Método e evidências
 
-Detalhe técnico do painel. O resumo está no [README](README.md).
+Detalhe técnico do painel. O resumo está no [README](README.md). As planilhas da pasta `analise` seguem a base de 11/11/2026, só com os contratos vigentes em 27/12/2026, antes da primeira coleta no PNCP. Por isso, trazem números menores que os do painel.
 
 ## Cálculos e modelos
 - **Base:** contratos de TI vigentes do Poder Executivo federal. Os 170 maiores foram lidos um a um; os demais são separados pela descrição dos itens comprados.
@@ -52,3 +52,10 @@ Cinco contratos tinham valor errado ou ausente no Portal.
 | `analise/treina_texto.py` | Treino do modelo de NLP |
 | `dados/contratos_ti.csv` | Contratos coletados |
 | `dados/conferencia.csv` | Contratos da Fazenda comparados com o Portal, uma vez por dia |
+
+Contratos com número repetido no Portal e sem itens que confirmem o objeto ficam fora.
+
+## Como reproduzir
+1. Copie o repositório e, em **Settings → Pages → Source**, escolha **GitHub Actions**.
+2. Em **Actions → Atualiza a rede → Run workflow**, deixe a data vazia e execute. O painel vai ao ar primeiro; a primeira coleta pode passar de uma hora.
+3. Opcional: crie o segredo `PORTAL_API_KEY` para comparar os contratos novos da Fazenda com o Portal.
