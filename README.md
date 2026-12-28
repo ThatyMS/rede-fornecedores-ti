@@ -12,7 +12,7 @@ Se um fornecedor dominante parar, ou se um contrato vencer sem decisão, o servi
 ## O que os dados mostram
 *Posição de 28/12/2026. O painel se atualiza sozinho: os números mudam quando contratos entram, vencem ou são prorrogados.*
 
-São 8.158 contratos de TI vigentes, no total de R$ 24,5 bilhões, com 1.891 fornecedores.
+São 8.160 contratos de TI vigentes, no total de R$ 24,5 bilhões, com 1.891 fornecedores.
 
 - **Concentração:** Dataprev, Serpro e Telebras reúnem 66% do valor.
 - **Dependência:** 15 dos 33 órgãos têm mais da metade do valor com um só fornecedor.
