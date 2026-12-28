@@ -1,7 +1,9 @@
-networkx>=3.2,<4
-pandas>=2.1
-scipy>=1.11
-scikit-learn>=1.4
-shap>=0.46
-evidently>=0.7,<0.8
-bandit>=1.7
+# versões fixas, testadas juntas em 28/12/2026; o Evidently 0.7 não funciona com o pandas 3
+networkx==3.7
+numpy==2.5.5
+pandas==2.3.3
+scipy==1.18.1
+scikit-learn==1.10.0
+shap==0.54.1
+evidently==0.7.23
+bandit==1.9.4

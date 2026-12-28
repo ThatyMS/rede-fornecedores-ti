@@ -12,6 +12,9 @@ from pathlib import Path
 
 # fora do escopo do painel, mesmo quando o texto fala em plataforma ou sistema
 FORA = re.compile(r"QUALIDADE DE VIDA|BEM.ESTAR|TELEATENDIMENTO|TELEMARKETING|CALL CENTER|CONTACT CENTER|ALMOXARIFADO VIRTUAL")
+# câmeras e radar ficam fora, como na base, salvo quando o contrato é de rede, licença ou software
+EQUIPAMENTO = re.compile(r"RADAR|CFTV|CIRCUITO (INTERNO|FECHADO)|VIDEO ?-?MONITORAMENTO")
+TECNOLOGIA = re.compile(r"INTERNET|SOFTWARE|LICENC|SERVIDOR|REDE (DE DADOS|LOGICA|WIRELESS|LOCAL)|CABEAMENTO|\bLINK|TECNOLOGIA DA INFORMA")
 MODELO = json.loads((Path(__file__).parent / "modelo_ti.json").read_text(encoding="utf-8"))
 
 
@@ -35,5 +38,10 @@ def nota(objeto):
     return soma / math.sqrt(tamanho) if tamanho else -math.inf
 
 
+def fora_do_escopo(objeto):
+    texto = limpa(objeto)
+    return bool(FORA.search(texto) or (EQUIPAMENTO.search(texto) and not TECNOLOGIA.search(texto)))
+
+
 def eh_ti(objeto):
-    return nota(objeto) >= MODELO["corte"] and not FORA.search(limpa(objeto))
+    return nota(objeto) >= MODELO["corte"] and not fora_do_escopo(objeto)

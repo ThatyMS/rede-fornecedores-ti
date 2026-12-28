@@ -2,6 +2,25 @@
 
 Detalhe técnico do painel. O resumo está no [README](README.md). As planilhas da pasta `analise` seguem a base de 11/11/2026, só com os contratos vigentes em 27/12/2026, antes da primeira coleta no PNCP. Por isso, trazem números menores que os do painel.
 
+## Conferência do valor
+Em 28/12/2026, 1.329 contratos da base foram comparados com o PNCP. O valor inicial é igual em 1.325 deles. O valor global difere em 594:
+
+- em 529, o PNCP continua com o valor inicial, sem os reajustes que estão no Portal;
+- em 65, o PNCP mudou o valor, quase sempre para muito mais do que os termos dizem.
+
+Dois casos foram abertos nos termos do PNCP, e o último termo traz exatamente o valor da base:
+
+| Contrato | Página do contrato no PNCP | Último termo no PNCP | Base |
+|---|---|---|---|
+| 69/2023, unidade 170607, com a Dataprev | R$ 4.610.908.314,98 | R$ 2.471.124.432,00 | R$ 2.471.124.432 |
+| 28/2023, unidade 400045, com a Linuxell | R$ 753.634.601,08 | R$ 20.313.109,08 | R$ 20.313.109 |
+
+Por isso o painel mantém o valor do Portal. Nos contratos novos, em que só há o PNCP, o valor global é igual ao inicial.
+
+## Contratos novos que ficam fora
+- **Conselhos profissionais, Ministério Público e bancos:** 257 dos 260 contratos novos sem ministério na primeira coleta. Os outros três foram incluídos.
+- **Câmeras e radar:** só entram quando o contrato também trata de rede, licença ou software, como na base.
+
 ## Cálculos e modelos
 - **Base:** contratos de TI vigentes do Poder Executivo federal. Os 170 maiores foram lidos um a um; os demais são separados pela descrição dos itens comprados.
 - **NLP nos contratos novos:** o PNCP traz o objeto, mas não os itens. Um modelo de texto (TF-IDF de palavras e pares, com SVM linear) lê o objeto e decide se é TI. Treino em 134 mil contratos de 2019 a 2023, corte escolhido em 2024 e teste em 66 mil de 2025 e 2026. A resposta certa vem dos itens. Resultado: precisão de 92% e alcance de 90%, contra 86% e 86% da lista de palavras usada antes. Os erros caíram de 1.403 para 870.
@@ -36,14 +55,16 @@ Cinco contratos tinham valor errado ou ausente no Portal.
 ## Arquivos
 | Arquivo | Conteúdo |
 |---|---|
-| `site/index.html` | O painel |
+| `site/index.html` | O painel pronto, montado pelo `painel/monta.py` |
+| `painel/` | Fonte do painel: página, estilo, código e base, em arquivos separados |
+| `testes/test_projeto.py` | Testes dos cálculos principais, das regras e da privacidade |
 | `analise/rede.py` | Centralidade e HHI com NetworkX, a partir da base |
 | `analise/contratos_ti_vigentes.csv` | Base do painel, só com contratos vigentes em 27/12/2026 |
 | `analise/orgaos.csv` e `analise/fornecedores.csv` | Resultado do `rede.py`: dependência, HHI e alcance em 27/12/2026 |
 | `analise/renovacao.py` | Treino e teste do modelo de renovação, com scikit-learn |
 | `analise/explica.py` | Motivos das previsões, com SHAP |
 | `analise/monitora.py` e `renovacao_atual.csv` | Mudança nos dados e desempenho por ano, com Evidently |
-| `.github/workflows/auditoria.yml` | Roda Bandit, Evidently e SHAP a cada mudança e todo mês |
+| `.github/workflows/auditoria.yml` | Roda os testes, Bandit, Evidently e SHAP a cada mudança e todo mês; falha se algum deles falhar |
 | `analise/renovacao_base.csv` | 14 mil prazos de contratos, sem nome nem número |
 | `.github/workflows/atualiza.yml` | Coleta de hora em hora e envio do painel para o endereço público |
 | `coleta.py` | Coleta no PNCP e conferência no Portal |
@@ -54,6 +75,11 @@ Cinco contratos tinham valor errado ou ausente no Portal.
 | `dados/conferencia.csv` | Contratos da Fazenda comparados com o Portal, uma vez por dia |
 
 Contratos com número repetido no Portal e sem itens que confirmem o objeto ficam fora.
+
+## Como mudar o painel
+Edite os arquivos da pasta `painel` e rode `python painel/monta.py`. Para testar tudo, rode `python -m unittest discover testes`.
+
+O código que transforma os arquivos mensais do Portal na base (`painel/base.json`) não está neste repositório.
 
 ## Como reproduzir
 1. Copie o repositório e, em **Settings → Pages → Source**, escolha **GitHub Actions**.

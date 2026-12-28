@@ -18,7 +18,7 @@ from pathlib import Path
 
 import requests
 
-from texto_ti import eh_ti, limpa
+from texto_ti import eh_ti, fora_do_escopo, limpa
 
 PNCP = os.environ.get("PNCP_URL", "https://pncp.gov.br/api/consulta")
 PORTAL = os.environ.get("PORTAL_URL", "https://api.portaldatransparencia.gov.br/api-de-dados")
@@ -256,7 +256,7 @@ def main():
         print(f"{dia}: {len(lote)} registros lidos", flush=True)
         completo = dia
         dia += dt.timedelta(days=1)
-    linhas = sorted(base.values(), key=lambda c: c["id"])
+    linhas = sorted((c for c in base.values() if not fora_do_escopo(c["objeto"])), key=lambda c: c["id"])
     print(f"Lidos {lidos}; TI federal: {len(linhas)} na base, {novos} novos, {mudados} alterados, {saiu} retirados.")
     if a.teste:
         for c in linhas[:10]:
